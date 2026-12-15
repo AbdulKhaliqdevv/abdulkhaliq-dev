@@ -40,7 +40,7 @@ Everything personal (name, role, links, experience, stack, projects) is in **`sr
 - **Contact form** (name, email, phone with digits only, message and a text captcha) posts to a Google Apps Script that saves each message to a Google Sheet and emails it to the site owner. The Send button stays disabled until every field and the code are valid. **Before deploying**, add this site's host name (for example `my-portfolio.vercel.app`) to the `TABS` list inside the script and deploy a **new version**, otherwise the script answers "Unknown website". On `127.0.0.1` messages go to the "Test" tab.
 - A **WhatsApp chat widget** (bottom right) opens a small chat card with a Start chat link to `wa.me`. Edit the number in `content.js`.
 - The résumé is `public/Abdul_Khaliq_CV.pdf`. Replace the file to update it.
-- SEO: the `<title>`, description, canonical URL, Open Graph tags and JSON-LD are in `index.html`, and `public/sitemap.xml` and `public/robots.txt` use the same address. If the deployed address is not `https://abdulkhaliq-portfolio-ak.vercel.app/`, change it in those three files.
+- SEO: the `<title>`, description, canonical URL, Open Graph tags and JSON-LD are in `index.html`, and `public/sitemap.xml` and `public/robots.txt` use the same address. If the deployed address is not `https://abdulkhaliq-dev.vercel.app/`, change it in those three files.
 
 ## Deploy
 
