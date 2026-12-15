@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+*.log
+
+# Claude Code files and private notes stay out of the repo
+CLAUDE.md
+.claude/
+GUIDE.md

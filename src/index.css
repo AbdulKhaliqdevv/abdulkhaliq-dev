@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-void: #040814;
+  --color-panel: #0a1226;
+  --color-neon: #3b8bff;
+  --color-volt: #0060f8;
+  --color-arc: #38bdf8;
+  --color-ice: #22d3ee;
+  --color-glow: #7cc4ff;
+  --color-fg: #e8f0ff;
+  --color-dim: #8ea2c9;
+}
+
+html { scroll-padding-top: 6rem; background: var(--color-void); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-neon); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-ice); outline-offset: 3px; border-radius: 6px; }
+
+/* gradient text that slowly shifts */
+.grad-text {
+  background: linear-gradient(100deg, #7cc4ff, #3b8bff 28%, #38bdf8 62%, #22d3ee 85%, #7cc4ff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+@keyframes shine { to { background-position: 220% center; } }
+
+.outline-text { -webkit-text-stroke: 1.5px rgba(232,240,255, 0.55); color: transparent; }
+
+/* neon gradient border using a mask */
+.neon-border { position: relative; }
+.neon-border::before {
+  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(124,196,255,.8), rgba(0,96,248,.15) 40%, rgba(56,189,248,.7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(59,139,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,139,255,.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+  opacity: 0.05; mix-blend-mode: overlay;
+}
+.cursor-glow {
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(59,139,255,.16), transparent 60%);
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 75s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+/* glitch on hover for the classified cards */
+@keyframes glitch {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(12% 0 60% 0); transform: translate(-3px, 1px); }
+  40% { clip-path: inset(55% 0 18% 0); transform: translate(3px, -1px); }
+  60% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 0); }
+  80% { clip-path: inset(70% 0 5% 0); transform: translate(2px, 1px); }
+}
+.glitch { position: relative; }
+.glitch::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; color: var(--color-ice); opacity: 0; pointer-events: none;
+}
+.group:hover .glitch::after, .glitch:focus-visible::after { opacity: 0.85; animation: glitch 0.6s steps(2) 1; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .grad-text { animation: none; }
+}
+
+/* skills map: each node floats a little (the label moves with it) */
+.skill-float { animation: skill-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes skill-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+@media (prefers-reduced-motion: reduce) { .skill-float { animation: none; } }
+
+/* contact: rings spreading out like a signal, and a light that sweeps across a channel row on hover */
+.signal-ring { border: 1px solid rgba(59, 139, 255, 0.24); border-radius: 999px; animation: ring-pulse 7s ease-out infinite; }
+@keyframes ring-pulse { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.12); opacity: 0; } }
+.channel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(59, 139, 255, 0.16), transparent 80%); transform: translateX(-110%); transition: transform 0.8s ease; pointer-events: none; }
+.channel:hover::after { transform: translateX(110%); }
+@media (prefers-reduced-motion: reduce) { .signal-ring { animation: none; opacity: 0.25; } .channel::after { display: none; } }
+
+/* fine horizontal lines over the portrait, like a monitor */
+.scanlines { background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 4px); mix-blend-mode: overlay; }
+
+/* hero: the stack chips drift on a small loop, and a ring turns slowly behind the photo */
+.chip-orbit { animation: chip-orbit var(--t, 8s) ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform; }
+@keyframes chip-orbit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(7px, -9px); }
+  50% { transform: translate(0, -14px); }
+  75% { transform: translate(-7px, -7px); }
+}
+.ring-spin { animation: ring-spin 38s linear infinite; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .chip-orbit, .ring-spin { animation: none; } }
