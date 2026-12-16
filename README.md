@@ -13,9 +13,6 @@ Design: deep navy-black with the AK Dev logo blue, sky blue and cyan gradients, 
 - Project gallery: drag or scroll horizontally, 3D tilt cards and a shared-element modal; work projects as "classified" cards with a glitch hover.
 - Experience as a vertical timeline that fills while you scroll, a real contact form and a WhatsApp chat widget (see below).
 
-## Tested
-Browser tests (Playwright, Chromium and Firefox) cover the intro, the dock, the skills map, the gallery and its modal, the contact form (valid and invalid input, a refused submit), the hero on 12 phone and tablet sizes, the footer, keyboard focus, reduced motion, console errors and sideways scroll. The security headers were checked in a browser against the rules in `vercel.json`. Safari was not tested.
-
 ## Tech
 React 18, Vite 7, Tailwind CSS 4 (CSS-first config), Framer Motion 11, lucide-react, simple-icons, self-hosted fonts (Fontsource), no CDN requests. `npm audit` reports 0 vulnerabilities.
 
