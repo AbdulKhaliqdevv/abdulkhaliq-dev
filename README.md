@@ -31,7 +31,6 @@ It is a single-page React application with a skippable boot intro, a floating do
 - **Skills map.** The tools Abdul uses, laid out as an interactive constellation (SVG) with group filters, plus an accessible text list.
 - **Project gallery.** Five personal projects as a horizontal, draggable gallery with a detail view. Work done at InboxX.ai is shown by name and description only.
 - **Timeline.** Experience and education as a vertical timeline that fills as you scroll.
-- **Contact form.** Name, email, phone (digits only), message and a text captcha, with inline validation. The Send button stays disabled until everything is valid.
 - **WhatsApp chat widget.** A small card that opens a WhatsApp conversation.
 - **Résumé download** and links to GitHub, LinkedIn, Instagram, Facebook, X and a Linktree page.
 - **Responsive and accessible by default.** Layouts from 320 px up, semantic landmarks, visible keyboard focus, labelled controls, and `prefers-reduced-motion` support.
@@ -46,7 +45,6 @@ It is a single-page React application with a skippable boot intro, a floating do
 | Motion | Framer Motion 11 |
 | Icons | lucide-react, simple-icons |
 | Fonts | Space Grotesk and JetBrains Mono, self-hosted with Fontsource (no CDN requests) |
-| Contact backend | Google Apps Script (saves to a Google Sheet and sends an email) |
 | Hosting | Vercel |
 
 ## Project structure
@@ -59,7 +57,7 @@ It is a single-page React application with a skippable boot intro, a floating do
 │   ├── data/content.js      All personal content: profile, experience, education, stack, projects, social links
 │   ├── lib/
 │   │   ├── constellation.js Layout of the skills map
-│   │   └── contact.js       Validation, captcha and the request to the Apps Script
+│   │   └── contact.js       Form helpers
 │   ├── App.jsx
 │   ├── index.css            Theme tokens and shared styles
 │   └── main.jsx
@@ -94,14 +92,6 @@ Everything personal lives in [`src/data/content.js`](src/data/content.js): name,
 - Project images are screenshots of Abdul's own demo sites (`public/img/`).
 - Work at InboxX.ai appears as a name and a short description only. No links, screenshots, code or client data are published.
 - The résumé is `public/Abdul_Khaliq_CV.pdf`. Replace the file to update it.
-
-### Contact form
-
-The form posts JSON to a Google Apps Script web app (`ENDPOINT` in [`src/lib/contact.js`](src/lib/contact.js)). The script writes each message to a Google Sheet tab and emails it to Abdul.
-
-The script only accepts messages from host names listed in its `TABS` object. When this site is deployed on a new address, add that host name (for example `abdulkhaliq-dev.vercel.app`) to `TABS` and publish a **new version** of the script, otherwise it answers "Unknown website".
-
-The captcha and the hidden honeypot field only deter simple bots. They are not server-side protection.
 
 ### WhatsApp
 
