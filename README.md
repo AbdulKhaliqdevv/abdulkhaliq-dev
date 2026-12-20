@@ -112,7 +112,7 @@ The site is deployed on **Vercel** from this repository.
 | Output directory | `dist` |
 | Environment variables | none |
 
-[`vercel.json`](vercel.json) adds the security headers (Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), long-term caching for built assets and images, and the rewrite that serves `index.html` for the single page. The Content-Security-Policy only allows this site and the Google Apps Script used by the contact form. Any other static host works too, but then the headers need to be set there.
+[`vercel.json`](vercel.json) adds the security headers (Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), long-term caching for built assets and images, and the rewrite that serves `index.html` for the single page. The Content-Security-Policy only allows this site and the services the site needs. Any other static host works too, but then the headers need to be set there.
 
 ## Windows note
 
