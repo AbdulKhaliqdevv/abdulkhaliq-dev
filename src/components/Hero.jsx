@@ -66,7 +66,7 @@ function Portrait({ reduce }) {
           <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-glow shadow-[0_0_18px_4px_rgba(124,196,255,.85)]" />
         </span>
         <div className="neon-border relative overflow-hidden rounded-[2rem] bg-panel/60 shadow-[0_0_90px_-20px_rgba(59,139,255,.75)]">
-          <img src={PROFILE.photo} width="440" height="440" alt="Abdul Khaliq" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+          <img src={PROFILE.photo} width="640" height="800" alt="Abdul Khaliq" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-volt/10" />
           <span aria-hidden="true" className="scanlines pointer-events-none absolute inset-0 opacity-30" />
         </div>

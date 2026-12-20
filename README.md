@@ -8,7 +8,7 @@
 <h1 align="center">Abdul Khaliq: Developer Portfolio</h1>
 
 <p align="center">
-  A dark, interactive portfolio for a full stack developer: React on the front end, ASP.NET Core and AI automation behind the products it shows.
+  A dark, interactive portfolio for a web developer: React on the front end, ASP.NET Core and AI automation behind the products it shows.
 </p>
 
 <p align="center">

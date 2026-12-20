@@ -11,7 +11,7 @@ export const PROFILE = {
   handle: "abdulkhaliq.dev",
   brand: "AK Dev",
   role: "Web Developer",
-  roleLong: "Full-stack web developer",
+  roleLong: "Web developer",
   tagline: "React, ASP.NET Core and AI automation",
   location: "Faisalabad, Pakistan",
   timezone: "Asia/Karachi",
@@ -25,7 +25,7 @@ export const PROFILE = {
   x: "https://x.com/abdulkhaliq_dev",
   linktree: "https://linktr.ee/abdulkhaliqdev",
   cv: "/Abdul_Khaliq_CV.pdf",
-  photo: "/img/abdulkhaliq.webp",
+  photo: "/img/ak-portrait.webp",
   summary:
     "Web developer at InboxX.ai building business web and mobile applications end to end: React and Next.js front ends, ASP.NET Core REST APIs and SQL Server. Specialised in multi-client, role-based platforms and AI automation with WhatsApp, n8n, MCP servers and RAG assistants.",
   about: [
